@@ -1,4 +1,5 @@
 import { getAliasIssues } from "@/aliases"
+import { getDiscordAppIdIssues } from "@/discord-app"
 import { getPresences } from "@/discover"
 import { logger } from "@/logger"
 import type { Command } from "commander"
@@ -62,6 +63,8 @@ export const registerValidate = (program: Command) => {
         if (p.metadata.discordNative != null && typeof p.metadata.discordNative !== "boolean") {
           issues.push("metadata.discordNative must be a boolean")
         }
+
+        issues.push(...getDiscordAppIdIssues(p.metadata))
 
         issues.push(...getAliasIssues(p, allPresences))
 
